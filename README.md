@@ -1,30 +1,26 @@
-# Dynamic Form Recipient Bundle for Contao Open Source CMS
+# DVC Dynamic Form Recipient Bundle
 
-![](https://img.shields.io/packagist/v/codefog/contao-dynamic-form-recipient.svg)
-![](https://img.shields.io/packagist/l/codefog/contao-dynamic-form-recipient.svg)
-![](https://img.shields.io/packagist/dt/codefog/contao-dynamic-form-recipient.svg)
+This bundle is a Contao 5.7 compatible fork of `codefog/contao-dynamic-form-recipient`.
 
-Dynamic Form Recipient is a bundle for the [Contao Open Source CMS](https://contao.org).
+It extends Contao forms using Notification Center with two additional `tl_form`
+fields:
 
-Contao bundle that allows to use a different form recipient depending on the form field value. You can send e-mails
-to the different departments depending on the dropdown menu optoin selected by a visitor.
+- `dynamicRecipientField`: the submitted form field used as selector
+- `dynamicRecipientList`: a key/value mapping from submitted value to recipient
 
-**Note:** the bundle requires the [Notification Center](https://github.com/terminal42/contao-notification_center) by terminal42.
+The selected recipient is written to the submitted form data as `recipient`.
+Notification Center then exposes it as the `##form_recipient##` token.
 
-![](docs/images/preview.png)
+The bundle uses Contao's `prepareFormData` hook and leaves the original
+Notification Center `processFormData` hook responsible for sending the
+notification. This avoids duplicate sends and keeps file handling/stamps in
+Notification Center intact.
 
-## Installation
+## Package
 
-Install the bundle via Composer:
-
+```bash
+composer require dvc/contao-dynamic-form-recipient:1.0.0
 ```
-composer require codefog/contao-dynamic-form-recipient
-```
 
-## Documentation
-
-[Read the documentation](docs/README.md)
-
-## Copyright
-
-This project has been created and is maintained by [Codefog](https://codefog.pl).
+In this project the package is wired as a local path repository from
+`bundles/contao-dynamic-form-recipient`.
