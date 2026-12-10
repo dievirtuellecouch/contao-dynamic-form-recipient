@@ -10,6 +10,12 @@ fields:
 
 The selected recipient is written to the submitted form data as `recipient`.
 Notification Center then exposes it as the `##form_recipient##` token.
+If the submitted value has no match in the list, `recipient` falls back to the
+administrator e-mail address.
+
+Forms without a `dynamicRecipientField` are not touched (since 5.7.1). Before,
+every form got a `recipient` entry, which Contao printed as an extra
+"recipient: …" line in each form e-mail.
 
 The bundle uses Contao's `prepareFormData` hook and leaves the original
 Notification Center `processFormData` hook responsible for sending the
@@ -19,7 +25,7 @@ Notification Center intact.
 ## Package
 
 ```bash
-composer require dvc/contao-dynamic-form-recipient:1.0.0
+composer require dvc/contao-dynamic-form-recipient:^5.7.1
 ```
 
 In this project the package is wired as a local path repository from

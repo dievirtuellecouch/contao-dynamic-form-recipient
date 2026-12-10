@@ -1,7 +1,7 @@
 {
     "name": "dvc/contao-dynamic-form-recipient",
     "description": "Dynamic form recipient extension for Contao Open Source CMS",
-    "version": "5.7.0",
+    "version": "5.7.1",
     "keywords": [
         "contao",
         "notification",

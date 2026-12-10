@@ -40,13 +40,19 @@ class DynamicRecipientListener
      */
     private function resolveRecipient(array &$data, array $form): void
     {
+        $fieldName = (string) ($form['dynamicRecipientField'] ?? '');
+
+        // Forms without a dynamic recipient field stay untouched. Otherwise Contao would
+        // list a "recipient" row (admin e-mail) in every form e-mail.
+        if ('' === $fieldName) {
+            return;
+        }
+
         if (!isset($data['recipient']) || '' === (string) $data['recipient']) {
             $data['recipient'] = $this->getAdminEmail();
         }
 
-        $fieldName = (string) ($form['dynamicRecipientField'] ?? '');
-
-        if ('' === $fieldName || !isset($data[$fieldName]) || '' === (string) $data[$fieldName]) {
+        if (!isset($data[$fieldName]) || '' === (string) $data[$fieldName]) {
             return;
         }
 
